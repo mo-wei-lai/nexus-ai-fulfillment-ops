@@ -32,3 +32,11 @@ test("AI 与确定性业务模块同时存在", async () => {
     assert.match(schema, new RegExp(table));
   }
 });
+
+test("硅基流动密钥只在服务端调用中读取", async () => {
+  const client = await read("../lib/ai/siliconflow.ts");
+  assert.match(client, /LLM_API_KEY/);
+  assert.match(client, /\/chat\/completions/);
+  assert.match(client, /Authorization/);
+  assert.doesNotMatch(client, /NEXT_PUBLIC_/);
+});

@@ -1,4 +1,5 @@
 import { getDatabase } from "../../../db/runtime";
+import { runOperationsEvaluation } from "../../../lib/ai/siliconflow";
 
 type ActionPayload = {
   action?: string;
@@ -110,14 +111,58 @@ export async function POST(request: Request) {
 
     if (payload.action === "run_evaluation") {
       const id = createId("RUN");
+      const [orders, tickets, knowledge] = await Promise.all([
+        database
+          .prepare(
+            "SELECT id, status, risk_level, amount_cents FROM orders ORDER BY created_at DESC LIMIT 8",
+          )
+          .all(),
+        database
+          .prepare(
+            "SELECT id, category, priority, status, confidence FROM tickets ORDER BY created_at DESC LIMIT 8",
+          )
+          .all(),
+        database
+          .prepare(
+            "SELECT id, title, version, status FROM knowledge_documents ORDER BY updated_at DESC LIMIT 8",
+          )
+          .all(),
+      ]);
+      const evaluation = await runOperationsEvaluation({
+        orders: orders.results,
+        tickets: tickets.results,
+        knowledge: knowledge.results,
+      });
       await database
         .prepare(
           "INSERT INTO ai_runs(id, agent, task, status, model, latency_ms, tokens, confidence) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         )
-        .bind(id, "评测 Agent", "回归测试集批量评估", "success", "Qwen2.5-7B", 1536, 1260, 92)
+        .bind(
+          id,
+          "评测 Agent",
+          "交易履约快照回归评测",
+          evaluation.status,
+          evaluation.model,
+          evaluation.latencyMs,
+          evaluation.tokens,
+          evaluation.confidence,
+        )
         .run();
-      await writeAudit(database, "RUN_EVALUATION", "ai_run", id, "执行客服与知识库回归评测");
-      return Response.json({ ok: true, message: "评测任务已完成并记录" });
+      await writeAudit(
+        database,
+        "RUN_EVALUATION",
+        "ai_run",
+        id,
+        `${evaluation.mode === "llm" ? "真实模型" : "离线演示"}评测：${evaluation.summary}`,
+      );
+      return Response.json({
+        ok: true,
+        mode: evaluation.mode,
+        message:
+          evaluation.mode === "llm"
+            ? `真实模型评测完成，置信度 ${evaluation.confidence}%`
+            : "未配置有效 Key，已运行离线演示评测",
+      });
     }
 
     if (payload.action === "create_order") {
