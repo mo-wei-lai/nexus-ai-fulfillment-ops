@@ -325,9 +325,9 @@ export function OperationsConsole() {
         </div>
 
         <div className="operator">
-          <span className="avatar">林</span>
+          <span className="avatar">邢</span>
           <div>
-            <strong>林沐</strong>
+            <strong>邢政</strong>
             <small>运营管理员</small>
           </div>
           <span className="operator-more">•••</span>

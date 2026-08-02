@@ -10,6 +10,8 @@
     "build": "vinext build",
     "start": "vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
+    "test:benchmark": "node benchmarks/build_datasets.mjs && node benchmarks/run_benchmarks.mjs",
+    "test:all": "npm test && npm run test:benchmark",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },

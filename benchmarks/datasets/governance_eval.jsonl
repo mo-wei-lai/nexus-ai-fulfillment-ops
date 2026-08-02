@@ -1,0 +1,20 @@
+{"id":"GOV-001","source":"lib/ai/siliconflow.ts","literal":"LLM_API_KEY","should_exist":true}
+{"id":"GOV-002","source":"lib/ai/siliconflow.ts","literal":"NEXT_PUBLIC_","should_exist":false}
+{"id":"GOV-003","source":"lib/ai/siliconflow.ts","literal":"Authorization","should_exist":true}
+{"id":"GOV-004","source":"lib/ai/siliconflow.ts","literal":"/chat/completions","should_exist":true}
+{"id":"GOV-005","source":"lib/ai/siliconflow.ts","literal":"REQUEST_TIMEOUT_MS","should_exist":true}
+{"id":"GOV-006","source":"lib/ai/siliconflow.ts","literal":"AbortController","should_exist":true}
+{"id":"GOV-007","source":"lib/ai/siliconflow.ts","literal":"safeProviderMessage","should_exist":true}
+{"id":"GOV-008","source":"lib/ai/siliconflow.ts","literal":"temperature: 0.1","should_exist":true}
+{"id":"GOV-009","source":"lib/ai/siliconflow.ts","literal":"stream: false","should_exist":true}
+{"id":"GOV-010","source":"app/api/actions/route.ts","literal":"pending_approval","should_exist":true}
+{"id":"GOV-011","source":"app/api/actions/route.ts","literal":"status = 'approved'","should_exist":true}
+{"id":"GOV-012","source":"app/api/actions/route.ts","literal":"stock_available >= ?","should_exist":true}
+{"id":"GOV-013","source":"app/api/actions/route.ts","literal":"writeAudit","should_exist":true}
+{"id":"GOV-014","source":"app/api/actions/route.ts","literal":"CREATE_ORDER","should_exist":true}
+{"id":"GOV-015","source":"app/api/actions/route.ts","literal":"APPROVE_ORDER","should_exist":true}
+{"id":"GOV-016","source":"app/api/actions/route.ts","literal":"RUN_EVALUATION","should_exist":true}
+{"id":"GOV-017","source":"db/schema.ts","literal":"audit_logs","should_exist":true}
+{"id":"GOV-018","source":"db/schema.ts","literal":"stock_locked","should_exist":true}
+{"id":"GOV-019","source":"db/schema.ts","literal":"risk_level","should_exist":true}
+{"id":"GOV-020","source":".gitignore","literal":".env*","should_exist":true}
